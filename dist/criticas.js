@@ -46,6 +46,7 @@ const criticas = [
     "summary": "Conferência do seguro na aba Garantias da proposta.",
     "screen": {
       "file": "telas/garantias-seguro.png",
+      "zoom": true,
       "alt": "A aba Garantias e o campo Adesão ao PROAGRO estão destacados. A lista mostra as opções Não se aplica, Outro seguro, Proagro + e Proagro tradicional.",
       "caption": "Aba Garantias · Campo Adesão ao PROAGRO",
       "width": 1060,
@@ -113,6 +114,7 @@ const criticas = [
     "screens": [
       {
         "file": "telas/zarc-painel-dados.png",
+        "zoom": true,
         "alt": "Aba Dados do painel do ZARC com indicações para selecionar as colunas, escolher a UF e confirmar a seleção.",
         "caption": "Painel do ZARC · Aba Dados",
         "width": 1575,
@@ -121,6 +123,7 @@ const criticas = [
       },
       {
         "file": "telas/zarc-tabua-de-risco.png",
+        "zoom": true,
         "alt": "Tábua de Risco com os filtros obrigatórios, o botão Aplicar Filtros e o terceiro decêndio de setembro destacado.",
         "caption": "Painel do ZARC · Tábua de Risco",
         "width": 1564,
@@ -129,6 +132,7 @@ const criticas = [
       },
       {
         "file": "telas/zarc-calendario-decendios.png",
+        "zoom": true,
         "alt": "Calendário anual dos decêndios de 1 a 36. O decêndio 27 corresponde aos dias 21 a 30 de setembro.",
         "caption": "Calendário dos decêndios",
         "width": 576,
@@ -145,6 +149,7 @@ const criticas = [
       },
       {
         "file": "telas/zarc-portaria-producao.png",
+        "zoom": true,
         "alt": "Na tabela do ciclo anual de produção da banana, Alcobaça tem os decêndios 1 a 36 para solo tipo 1 e risco de 40%.",
         "caption": "Exemplo da portaria · Ciclo anual de produção",
         "width": 704,
@@ -153,6 +158,7 @@ const criticas = [
       },
       {
         "file": "telas/zarc-portaria-implantacao.png",
+        "zoom": true,
         "alt": "Na tabela de implantação da banana, Alcobaça tem os decêndios 5, 8 e 32 para solo tipo 1 e risco de 40%.",
         "caption": "Exemplo da portaria · Implantação",
         "width": 462,
@@ -195,7 +201,7 @@ const criticas = [
     "id": 9,
     "category": "Áreas e coordenadas",
     "message": "Limite PC + RP por área ultrapassado, para o produto informado",
-    "messageScreen": {"file": "telas/mensagens/limite-pc-rp.png", "width": 618, "height": 92},
+    "messageScreen": {"file": "telas/mensagens/limite-pc-rp.png", "width": 618, "height": 92, "transcript": "SICOR: Limite PC + RP por área ultrapassado, para o produto informado."},
     "summary": "Comparação da área do empreendimento com as coordenadas geodésicas.",
     "guidance": "A crítica ocorre porque a área informada pelo usuário nas Coordenadas Geodésicas é superior ou inferior à área cadastrada no empreendimento.\n\nPara validação, verificar se a área informada no empreendimento está compatível com a área delimitada pelas Coordenadas Geodésicas.",
     "reply": "Prezado(a), boa tarde!\n\nOrientamos verificar a área informada nas Coordenadas Geodésicas e a área cadastrada no empreendimento. Gentileza validar e ajustar as informações, se necessário.\n\nAtenciosamente,"
@@ -204,7 +210,7 @@ const criticas = [
     "id": 10,
     "category": "Conformidade socioambiental",
     "message": "Gleba ou CAR informados sobrepõem Unidade de Conservação",
-    "messageScreen": {"file": "telas/mensagens/unidade-conservacao.png", "width": 819, "height": 151},
+    "messageScreen": {"file": "telas/mensagens/unidade-conservacao.png", "width": 819, "height": 151, "transcript": "SICOR: Gleba ou CAR informados sobrepõem Unidade de Conservação"},
     "summary": "Verificação das condições de exceção e do indicador aplicável.",
     "guidance": "A crítica ocorre porque o usuário não inseriu o indicador de conformidade na operação do contrato.\n\nPara validação, verificar junto ao usuário se é o caso de inserir o indicador na operação conforme retorno abaixo.",
     "reply": "Prezado, boa tarde!\n\nConforme disposto no normativo 3102-03-27 – Impedimentos Sociais, Ambientais e Climáticos (Conformidade Socioambiental) e Críticas SICOR, o processo poderá prosseguir, desde que atendidas as condições previstas na Tabela 2, item 8 Sobreposição do CAR dos imóveis beneficiados com o crédito, garantidor ou destinado ao suporte forrageiro/apascentamento de animais à Proposta com UNIDADE DE CONSERVAÇÃO OU FLORESTAS PÚBLICAS NÃO DESTINADA.\n\n4 Atendendo às situações de exceção normativamente previstas, diante das evidências apresentadas, a unidade responsável pela instrução deve explicitar a situação de exceção no parecer da proposta, devendo ser marcado, no SINC, o indicador correspondente ao campo de \"conformidade Unidade de Conservação\" ou \"conformidade Floresta Pública\", atestando que foi verificada a situação de exceção e a operação está conforme a regulamentação vigente.\n\n5 Caso não atenda às situações de exceção normativamente previstas, a operação não deve ser enviada ao SICOR, cabendo a devolução do processo ao proponente\n\nAtenciosamente,"
@@ -213,10 +219,11 @@ const criticas = [
     "id": 11,
     "category": "Conformidade socioambiental",
     "message": "Não aderente ao MCR MCR2-9-18",
-    "messageScreen": {"file": "telas/mensagens/conformidade-mcr.png", "width": 1018, "height": 227},
+    "messageScreen": {"file": "telas/mensagens/conformidade-mcr.png", "width": 1018, "height": 227, "transcript": "SICOR: Não aderente ao MCR MCR2-9-18."},
     "summary": "Indicadores de conformidade e supressão de vegetação nativa.",
     "screen": {
       "file": "telas/sinc-conformidades.png",
+      "zoom": true,
       "alt": "Lista Domínio de Conformidades do SINC com opções de cumprimento do MCR 2-9-18, alíneas a, b, c e d.",
       "caption": "SINC · Domínio de Conformidades",
       "width": 1881,
@@ -239,7 +246,7 @@ const criticas = [
     "id": 13,
     "category": "Proagro e seguro",
     "message": "Enquadramento superior ao permitido pelo Proagro",
-    "messageScreen": {"file": "telas/mensagens/enquadramento-proagro.png", "width": 1389, "height": 253},
+    "messageScreen": {"file": "telas/mensagens/enquadramento-proagro.png", "width": 1389, "height": 253, "transcript": "SICOR: Enquadramento superior ao permitido pelo Proagro."},
     "summary": "Conferência do limite do beneficiário no ano agrícola.",
     "guidance": "O SICOR retorna a crítica acima quando o BACEN identifica que o cliente já financiou valor superior a R$ 200.000,00 no mesmo ano agrícola com cobertura do Proagro.\n\nPara validação, orientamos emitir o extrato do SICOR no SINC e pesquisar por operações dentro do ano agrícola que possuam adesão ao Proagro. Caso sejam identificadas, deve-se realizar a soma dos valores para verificação do limite.\n\nAno agrícola: entre 01/07 de um ano e 30/06 do ano subsequente, todas as operações nesse intervalo entram no mesmo cálculo de limite, mesmo que ocorram em anos diferentes no calendário.\n\nNota: Em nenhuma hipótese pode ser ultrapassado o limite de enquadramento no Proagro estabelecido nos itens 18 e 19.",
     "reply": "Prezado, boa tarde!\n\nConforme disposto em normativo 3102-42-02 – Enquadramento, o limite de Enquadramento de recursos no Proagro com o mesmo beneficiário é de R$ 200.000,00 (duzentos mil reais) para custeio, por ano agrícola, independentemente da quantidade de empreendimentos amparados em um ou mais agentes do programa, observado o disposto no item 19 seguinte.\n\n19 Para apuração do limite de enquadramento no Proagro considera-se a soma dos valores nominais enquadrados no mesmo ano agrícola, observado que, no caso de mais de um mutuário na operação, o respectivo valor aplica-se integral e solidariamente a cada um.\n\nAtenciosamente,"
@@ -248,7 +255,7 @@ const criticas = [
     "id": 14,
     "category": "Conformidade socioambiental",
     "message": "Gleba ou CAR informados sobrepõem terra indígena",
-    "messageScreen": {"file": "telas/mensagens/terra-indigena.png", "width": 683, "height": 114},
+    "messageScreen": {"file": "telas/mensagens/terra-indigena.png", "width": 683, "height": 114, "transcript": "SICOR: Gleba ou CAR informados sobrepõem terra indígena"},
     "summary": "Condições previstas para prosseguimento da operação.",
     "guidance": "A crítica ocorre porque a Gleba ou o CAR informado sobrepõem terra indígena.",
     "reply": "Prezado, boa tarde!\n\nConforme disposto no normativo 3102-03-27 - Impedimentos Sociais, Ambientais e Climáticos (Conformidade Socioambiental) e Críticas SICOR: Caso a consulta identifique sobreposição, cabe a devolução do processo ao proponente, salvo no caso de operações de crédito com população indígena ou o proponente apresente a Declaração de Reconhecimento de Limites- DRL, conforme a Instrução Normativa Funai nº 30, de 09/08/2023, em conjunto com o CAR ajustado do imóvel rural.\n\nAtenciosamente,"
@@ -257,7 +264,7 @@ const criticas = [
     "id": 15,
     "category": "Empreendimento",
     "message": "A Receita Bruta Esperada informada ao Sicor está fora dos limites admitidos",
-    "messageScreen": {"file": "telas/mensagens/receita-bruta-esperada.png", "width": 652, "height": 102},
+    "messageScreen": {"file": "telas/mensagens/receita-bruta-esperada.png", "width": 652, "height": 102, "transcript": "SICOR: A Receita Bruta Esperada informada ao Sicor está fora dos limites admitidos."},
     "summary": "Preenchimento da RBE com base na totalidade do empreendimento.",
     "guidance": "A receita a que se refere este campo deve ser aquela que vai ser obtida integralmente pelo empreendimento. Portanto, a RBE deve considerar a obtenção de receitas provenientes de todos os recursos aplicados no empreendimento, tanto os do financiamento quanto os próprios, quando houver.",
     "reply": "Prezado, boa tarde!\n\nConforme disposto no normativo 3102-32-05, item 48 e 48.1, a receita a que se refere este campo deve ser aquela que vai ser obtida com a totalidade do empreendimento. Portanto, a RBE deve considerar a obtenção de receitas provenientes de todos os recursos aplicados no empreendimento, tanto os do financiamento quanto os próprios, quando houver.\n\nGentileza preencher o campo com a soma do valor financiado + renda líquida, e recursos próprios, se houver.\n\nAtenciosamente,"
@@ -324,6 +331,7 @@ const criticas = [
       },
       {
         "file": "telas/ecor2098-mensagem-sinc.png",
+        "transcript": "SICOR: Glebas não estão totalmente inscritas nos CARs informados",
         "alt": "O SINC exibe a mensagem do SICOR informando que as glebas não estão totalmente inscritas nos CARs informados.",
         "caption": "Mensagem da crítica no SINC",
         "width": 339,
@@ -415,6 +423,7 @@ const criticas = [
     "guidance": "O SICOR apresenta essa crítica quando a operação está enquadrada na modalidade cooperativa e nenhum mutuário foi identificado como pessoa jurídica.\n\nVerifique se o empreendimento selecionado é compatível com o enquadramento da operação. O código 22400841000408 é exclusivo para cooperativas e corresponde ao custeio pecuário para aquisição de insumos destinados a cooperados. Se a modalidade cooperativa não se aplicar à operação, informe o código de empreendimento adequado.",
     "screen": {
       "file": "telas/empreendimento-cooperativas-mensagem-sicor.jpeg",
+      "transcript": "SICOR: A modalidade cooperativa exige pelo menos um mutuário pessoa jurídica.",
       "alt": "O SICOR informa que a modalidade cooperativa exige pelo menos um mutuário pessoa jurídica.",
       "caption": "Mensagem sobre a modalidade cooperativa",
       "width": 430,

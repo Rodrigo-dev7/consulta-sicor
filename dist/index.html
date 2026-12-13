@@ -72,6 +72,30 @@
     </div>
   </footer>
 
+  <dialog class="visualizador-tela" id="visualizador-tela" aria-labelledby="titulo-tela">
+    <div class="visualizador-cabecalho">
+      <h2 id="titulo-tela"></h2>
+      <div class="visualizador-acoes">
+        <label>
+          Zoom
+          <select id="zoom-tela">
+            <option value="ajustar">Ajustar à janela</option>
+            <option value="1">100%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option>
+          </select>
+        </label>
+        <a id="original-tela" target="_blank" rel="noopener noreferrer">Abrir original<span class="somente-leitor"> (abre em nova aba)</span></a>
+        <form method="dialog">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+    </div>
+    <div class="visualizador-area" id="area-tela" tabindex="0" role="region" aria-label="Imagem ampliada">
+      <img id="imagem-tela" alt="">
+    </div>
+  </dialog>
+
   <template id="modelo-critica">
     <details class="critica">
       <summary class="critica-resumo">

@@ -282,6 +282,51 @@ h1 {
   color: var(--suave);
   font-size: .875rem;
 }
+.tela-orientacao .transcricao-tela {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.visualizador-tela {
+  width: min(96vw, 96rem);
+  max-width: none;
+  max-height: 95dvh;
+  padding: 0;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+.visualizador-tela::backdrop { background: rgb(0 0 0 / 68%); }
+.visualizador-cabecalho { padding: .8rem 1rem; }
+.visualizador-cabecalho h2 { font-size: 1.05rem; }
+.visualizador-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: .5rem;
+}
+.visualizador-acoes select, .visualizador-acoes button {
+  border: 1px solid var(--borda-campo);
+  border-radius: 6px;
+  padding: .35rem .5rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--campo);
+}
+.visualizador-acoes a { color: var(--marca); }
+.visualizador-area {
+  max-height: 72dvh;
+  overflow: auto;
+  border-top: 1px solid var(--borda);
+  padding: .75rem;
+  background: var(--pagina);
+}
+.visualizador-area img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.visualizador-area .zoom-manual { max-width: none; }
 .orientacao a { color: var(--marca); font-weight: 650; }
 .modelo-resposta { margin-top: 1rem; padding: .9rem; background: var(--pagina); border-radius: 8px; }
 .modelo-cabecalho { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .6rem; }

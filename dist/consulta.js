@@ -7,7 +7,20 @@ const lista = document.querySelector("#lista");
 const contagem = document.querySelector("#contagem");
 const vazio = document.querySelector("#vazio");
 const modelo = document.querySelector("#modelo-critica");
+const visualizadorTela = document.querySelector("#visualizador-tela");
+const tituloTela = document.querySelector("#titulo-tela");
+const zoomTela = document.querySelector("#zoom-tela");
+const originalTela = document.querySelector("#original-tela");
+const areaTela = document.querySelector("#area-tela");
+const imagemTela = document.querySelector("#imagem-tela");
 let temaAtivo = "";
+
+zoomTela.addEventListener("change", () => {
+  const ajustar = zoomTela.value === "ajustar";
+  imagemTela.style.width = ajustar ? "" : `${Number(imagemTela.getAttribute("width")) * Number(zoomTela.value)}px`;
+  imagemTela.classList.toggle("zoom-manual", !ajustar);
+  areaTela.scrollTo(0, 0);
+});
 
 function normalizar(texto) {
   return texto
@@ -32,12 +45,12 @@ async function copiarResposta(resposta, feedback) {
   }
 }
 
-function criarTela({ file, alt, caption, width, height }) {
+function criarTela({ file, alt, caption, width, height, transcript, zoom }) {
   const figura = document.createElement("figure");
   figura.className = "tela-orientacao";
   const imagem = document.createElement("img");
   imagem.src = file;
-  imagem.alt = alt;
+  imagem.alt = transcript ? "" : alt;
   imagem.width = width;
   imagem.height = height;
   imagem.loading = "lazy";
@@ -50,6 +63,31 @@ function criarTela({ file, alt, caption, width, height }) {
   ampliar.rel = "noopener noreferrer";
   ampliar.textContent = "Ampliar imagem";
   ampliar.setAttribute("aria-label", `Ampliar imagem de ${caption} (abre em nova aba)`);
+  if (zoom && typeof visualizadorTela.showModal === "function") {
+    ampliar.setAttribute("aria-label", `Ampliar imagem de ${caption}`);
+    ampliar.setAttribute("aria-haspopup", "dialog");
+    ampliar.addEventListener("click", (evento) => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      tituloTela.textContent = caption;
+      originalTela.href = file;
+      imagemTela.src = file;
+      imagemTela.alt = alt;
+      imagemTela.width = width;
+      imagemTela.height = height;
+      imagemTela.style.width = "";
+      imagemTela.classList.remove("zoom-manual");
+      zoomTela.value = "ajustar";
+      visualizadorTela.showModal();
+      areaTela.scrollTo(0, 0);
+    });
+  }
+  if (transcript) {
+    const texto = document.createElement("p");
+    texto.className = "transcricao-tela";
+    texto.textContent = transcript;
+    legenda.append(texto);
+  }
   legenda.append(descricao, ampliar);
   figura.append(imagem, legenda);
   return figura;
