@@ -55,10 +55,57 @@ function criarTela({ file, alt, caption, width, height }) {
   return figura;
 }
 
+function criarParagrafo(texto) {
+  const paragrafo = document.createElement("p");
+  for (const [indice, trecho] of texto.split(/\*\*([^*]+)\*\*/g).entries()) {
+    if (indice % 2 === 0) {
+      paragrafo.append(trecho);
+    } else {
+      const destaque = document.createElement("strong");
+      destaque.textContent = trecho;
+      paragrafo.append(destaque);
+    }
+  }
+  return paragrafo;
+}
+
+function criarLegendaRisco(itens) {
+  const legenda = document.createElement("ul");
+  legenda.className = "legenda-risco";
+  legenda.setAttribute("aria-label", "Níveis de risco do ZARC");
+  for (const { level, label } of itens) {
+    const item = document.createElement("li");
+    item.dataset.risco = level;
+    item.textContent = label;
+    legenda.append(item);
+  }
+  return legenda;
+}
+
+function criarReferencia({ label, url, prefix = "" }) {
+  const referencia = document.createElement("p");
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = label;
+  link.setAttribute("aria-label", `${label} (abre em nova aba)`);
+  referencia.append(prefix, link);
+  return referencia;
+}
+
 const fichas = criticas.map((critica) => {
   const ficha = modelo.content.firstElementChild.cloneNode(true);
   const resposta = ficha.querySelector(".resposta");
-  const textoBusca = normalizar([critica.message, critica.category, critica.summary, critica.guidance, critica.reply].join(" "));
+  const legendaRisco = critica.riskLegend;
+  const textoBusca = normalizar([
+    critica.message,
+    critica.category,
+    critica.summary,
+    critica.guidance.replaceAll("**", ""),
+    critica.reply,
+    ...(legendaRisco?.items.map(({ label }) => label) ?? []),
+  ].join(" "));
   ficha.querySelector(".critica-tema").textContent = critica.category;
   ficha.querySelector(".critica-mensagem").textContent = critica.message;
   ficha.querySelector(".critica-sumario").textContent = critica.summary;
@@ -71,24 +118,24 @@ const fichas = criticas.map((critica) => {
     }));
   }
   const telas = critica.screens ?? (critica.screen ? [critica.screen] : []);
+  const referencias = critica.references ?? [];
   for (const [index, texto] of critica.guidance.split("\n\n").entries()) {
-    const paragrafo = document.createElement("p");
-    paragrafo.textContent = texto;
-    orientacao.append(paragrafo);
+    orientacao.append(criarParagrafo(texto));
+    if (legendaRisco?.afterParagraph === index + 1) {
+      orientacao.append(criarLegendaRisco(legendaRisco.items));
+    }
     for (const tela of telas.filter((item) => item.afterParagraph === index + 1)) {
       orientacao.append(criarTela(tela));
     }
+    for (const referencia of referencias.filter((item) => item.afterParagraph === index + 1)) {
+      orientacao.append(criarReferencia(referencia));
+    }
   }
   if (/\bzarc\b/.test(textoBusca)) {
-    const referencia = document.createElement("p");
-    const link = document.createElement("a");
-    link.href = "https://mapa-indicadores.agricultura.gov.br/publico/extensions/Zarc/Zarc.html";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Consultar o painel do ZARC";
-    link.setAttribute("aria-label", "Consultar o painel do ZARC (abre em nova aba)");
-    referencia.append(link);
-    orientacao.append(referencia);
+    orientacao.append(criarReferencia({ label: "Consultar o painel do ZARC", url: painelZarcUrl }));
+  }
+  for (const referencia of referencias.filter((item) => item.afterParagraph === undefined)) {
+    orientacao.append(criarReferencia(referencia));
   }
   ficha.querySelector(".modelo-resposta").hidden = !critica.reply;
   const semResposta = ficha.querySelector(".sem-resposta");

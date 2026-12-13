@@ -1,3 +1,5 @@
+const painelZarcUrl = "https://mapa-indicadores.agricultura.gov.br/publico/extensions/Zarc/Zarc.html";
+
 const criticas = [
   {
     "id": 1,
@@ -70,6 +72,107 @@ const criticas = [
     "summary": "Conferência do tipo de solo previsto para o empreendimento.",
     "guidance": "A crítica ocorre porque o usuário inseriu um tipo de solo que não está disponível no ZARC para o empreendimento utilizado. Para validação, acessar site do Zarc, e verificar qual tipo de solo é válido.",
     "reply": "Prezado(a), boa tarde!\n\nInformamos que a crítica ocorre porque foi informado o código de tipo de solo que não está enquadrado no site do Zarc no Mapa.\n\nDessa forma, orientamos consultar o zarc vigente para a cultura e rever o preenchimento do tipo de solo.\n\nAtenciosamente,"
+  },
+  {
+    "id": 25,
+    "category": "Empreendimento",
+    "message": "ZARC inexistente para empreendimento, município, outras práticas de manejo, tipo de clima e máxima data de portaria da UF.",
+    "messageScreen": {"file": "telas/mensagens/zarc-inexistente-empreendimento.png", "width": 849, "height": 174},
+    "summary": "Como verificar se a data de plantio está fora do ZARC para as condições do empreendimento.",
+    "guidance": [
+      "A mensagem informa que não foi encontrado ZARC para a combinação de dados do empreendimento. Uma das verificações é conferir se a data de plantio está fora do período indicado pelo Zoneamento Agrícola de Risco Climático (ZARC) para o município, a cultura e as demais condições informadas na operação.",
+      "O ZARC é um estudo técnico-científico desenvolvido pela Embrapa e por instituições parceiras. A Secretaria de Política Agrícola publica os resultados por meio de portarias. O zoneamento indica os melhores períodos de plantio para reduzir o risco de perdas na produção por adversidades climáticas.",
+      "O Painel de Indicação de Riscos do MAPA permite consultar os períodos de plantio indicados pelo ZARC. A consulta é pública e dispensa login e senha.",
+      "1. Aba **Dados**\nA aba reúne a tabela completa do ZARC, com opções de selecionar colunas, filtrar e exportar os dados. Selecione todas as **colunas** e aplique os filtros de **UF**, **município** e **cultura (nessa ordem)**. Confirme a seleção. Os dados só aparecem após o preenchimento dos filtros obrigatórios. O painel recupera automaticamente os campos Safra, Código da Cultura, Grupo, Solo, Outros Manejos e Clima.",
+      "2. Aba Tábua de Risco\nSelecione os filtros obrigatórios para a consulta. O guia indica Safra, Cultura, Outros Manejos, Clima, Grupo, Solo e UF. Clique em Aplicar Filtros para ver o período de plantio indicado para a cultura na região selecionada e o nível de risco correspondente. A captura ilustra como aplicar os filtros e apresenta percentuais diferentes dos descritos na legenda do guia.",
+      "A Tábua de Risco mostra os períodos de plantio recomendados por município, organizados por **decêndios**. As cores indicam o nível de risco na legenda do guia.",
+      "A tábua é **interativa**. Ao clicar em um período, a seleção vira o filtro de **Mês/Decêndio** do mapa. Ao clicar em um município ou em outro campo, a seleção se reflete nos filtros e no mapa.",
+      "**Tabela de períodos de plantio** — Indica o início e o fim da época de semeadura conforme o município, o tipo de solo e o nível de risco (20%, 30% ou 40%). Cada mês tem três decêndios: do dia 1 ao 10, do dia 11 ao 20 e do dia 21 ao último dia do mês.",
+      "**Tipos de solos**\n**I** – Pela capacidade de retenção de água, agrupam-se em arenoso (tipo 1), textura média (tipo 2) e argiloso (tipo 3).\n**II** – Pela água disponível (AD), agrupam-se em seis classes, de AD1 a AD6.",
+      "A água disponível indica quanto da água armazenada no solo pode ser utilizado pelas plantas. Quanto maior a AD, mais tempo a cultura pode sobreviver sem chuvas usando a água armazenada no solo, conforme Monteiro (2009) e Teixeira et al. (2021), citados no guia.",
+      "Use o calendário abaixo para identificar o mês e as datas de cada decêndio de plantio ou semeadura.",
+      "No exemplo da Tábua de Risco, o decêndio 27 corresponde aos dias 21 a 30 de setembro. Se a data de plantio informada estiver fora desse período, o SINC apresenta uma crítica indicando que a data está fora do ZARC.",
+      "Também é possível validar o período diretamente na portaria. Na tabela de períodos indicados por município, use a seção correspondente à etapa do empreendimento, como produção ou implantação, e confira os campos abaixo.",
+      "I – Localiza o município da cultura.",
+      "II – Identifica o tipo de solo do cliente.",
+      "III – Identifica a % do risco da operação.",
+      "No exemplo da banana de sequeiro em Alcobaça, com solo tipo 1 e risco de 40%, a seção sobre o manejo durante o ciclo anual de produção indica “1 a 36”. Esse intervalo abrange todos os decêndios do ano.",
+      "Na seção sobre implantação da banana de sequeiro, a indicação “5 + 8 + 32” corresponde aos decêndios 5, 8 e 32 para plantio de mudas.",
+      "3. Como consultar a portaria\nAbra a página de portarias do Ministério da Agricultura e Pecuária, selecione a Unidade Federativa (UF), localize a cultura e abra o link correspondente. Confira se o manejo indicado na portaria é o da operação: irrigado ou sequeiro.",
+      "Se a data registrada divergir da data de plantio da operação, revise o preenchimento. Se a data estiver correta, use o período indicado pelo painel ou pela portaria para confirmar se o plantio está fora do ZARC nas condições informadas."
+    ].join("\n\n"),
+    "riskLegend": {
+      "afterParagraph": 6,
+      "items": [
+        { "level": "menor", "label": "Menor Risco (20%)" },
+        { "level": "medio", "label": "Médio Risco (30%)" },
+        { "level": "maior", "label": "Maior Risco (40%)" },
+        { "level": "sem-zoneamento", "label": "Sem Zoneamento" }
+      ]
+    },
+    "screens": [
+      {
+        "file": "telas/zarc-painel-dados.png",
+        "alt": "Aba Dados do painel do ZARC com indicações para selecionar as colunas, escolher a UF e confirmar a seleção.",
+        "caption": "Painel do ZARC · Aba Dados",
+        "width": 1575,
+        "height": 846,
+        "afterParagraph": 4
+      },
+      {
+        "file": "telas/zarc-tabua-de-risco.png",
+        "alt": "Tábua de Risco com os filtros obrigatórios, o botão Aplicar Filtros e o terceiro decêndio de setembro destacado.",
+        "caption": "Painel do ZARC · Tábua de Risco",
+        "width": 1564,
+        "height": 662,
+        "afterParagraph": 5
+      },
+      {
+        "file": "telas/zarc-calendario-decendios.png",
+        "alt": "Calendário anual dos decêndios de 1 a 36. O decêndio 27 corresponde aos dias 21 a 30 de setembro.",
+        "caption": "Calendário dos decêndios",
+        "width": 576,
+        "height": 327,
+        "afterParagraph": 11
+      },
+      {
+        "file": "telas/zarc-exemplo-decendio-27.png",
+        "alt": "Trecho do calendário de setembro com o decêndio 27 destacado, entre os dias 21 e 30.",
+        "caption": "Calendário de setembro · Decêndio 27",
+        "width": 262,
+        "height": 124,
+        "afterParagraph": 12
+      },
+      {
+        "file": "telas/zarc-portaria-producao.png",
+        "alt": "Na tabela do ciclo anual de produção da banana, Alcobaça tem os decêndios 1 a 36 para solo tipo 1 e risco de 40%.",
+        "caption": "Exemplo da portaria · Ciclo anual de produção",
+        "width": 704,
+        "height": 217,
+        "afterParagraph": 17
+      },
+      {
+        "file": "telas/zarc-portaria-implantacao.png",
+        "alt": "Na tabela de implantação da banana, Alcobaça tem os decêndios 5, 8 e 32 para solo tipo 1 e risco de 40%.",
+        "caption": "Exemplo da portaria · Implantação",
+        "width": 462,
+        "height": 207,
+        "afterParagraph": 18
+      }
+    ],
+    "references": [
+      {
+        "prefix": "Link: ",
+        "label": "Zoneamento Agrícola",
+        "url": painelZarcUrl,
+        "afterParagraph": 3
+      },
+      {
+        "label": "Consultar as portarias do ZARC",
+        "url": "https://www.gov.br/agricultura/pt-br/assuntos/riscos-seguro/programa-nacional-de-zoneamento-agricola-de-risco-climatico/portarias"
+      }
+    ],
+    "reply": ""
   },
   {
     "id": 8,

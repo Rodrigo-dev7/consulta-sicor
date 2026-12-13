@@ -19,6 +19,10 @@
   --sobreposto: #f1f6f4;
   --foco: #12876d;
   --sombra: #122e2b13;
+  --risco-menor: #087a35;
+  --risco-medio: #806600;
+  --risco-maior: #ba241f;
+  --risco-sem-zoneamento: #5c6067;
 }
 
 :root[data-tema="escuro"] {
@@ -40,6 +44,10 @@
   --sobreposto: #21332f;
   --foco: #96e1c6;
   --sombra: #0005;
+  --risco-menor: #71e68a;
+  --risco-medio: #f7df58;
+  --risco-maior: #ff817c;
+  --risco-sem-zoneamento: #b9bfc5;
 }
 
 * { box-sizing: border-box; }
@@ -246,6 +254,11 @@ h1 {
 .critica-detalhe h3 { font-size: 1rem; line-height: 1.3; }
 .orientacao p, .resposta { white-space: pre-line; overflow-wrap: anywhere; margin-top: .5rem; }
 .orientacao p + p { margin-top: .75rem; }
+.legenda-risco { margin: .25rem 0 .5rem; padding-inline-start: 1.15em; font-weight: 700; }
+.legenda-risco [data-risco="menor"] { color: var(--risco-menor); }
+.legenda-risco [data-risco="medio"] { color: var(--risco-medio); }
+.legenda-risco [data-risco="maior"] { color: var(--risco-maior); }
+.legenda-risco [data-risco="sem-zoneamento"] { color: var(--risco-sem-zoneamento); }
 .tela-orientacao {
   width: fit-content;
   max-width: 100%;
